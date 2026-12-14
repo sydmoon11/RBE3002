@@ -1,0 +1,52 @@
+# One adaptive AMCL profile for both global localization and normal driving.
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: /scan_filtered
+    tf_broadcast: true
+    transform_tolerance: 0.5
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+
+    # Smaller motion noise keeps the prediction closer to the previous particle
+    # poses advanced by odometry. Increase these values if the wheels slip.
+    alpha1: 0.05
+    alpha2: 0.05
+    alpha3: 0.05
+    alpha4: 0.05
+
+    # Match all sampled beams during global localization. AMCL enables beam
+    # skipping only after convergence, making tracking tolerate scan outliers.
+    laser_model_type: likelihood_field_prob
+    do_beamskip: true
+    beam_skip_distance: 0.3
+    beam_skip_threshold: 0.3
+    beam_skip_error_threshold: 0.9  # Use all beams again if almost all disagree.
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 2.0
+    laser_min_range: -1.0
+    max_beams: 120
+    z_hit: 0.8
+    z_rand: 0.2
+    sigma_hit: 0.15  # Broader likelihood than the previous 8 cm setting.
+
+    # AMCL adapts particle count to the distribution, without switching files.
+    min_particles: 500
+    max_particles: 5000
+    pf_err: 0.03
+    pf_z: 0.99
+    update_min_d: 0.03
+    update_min_a: 0.03
+    resample_interval: 1
+
+    # Add random hypotheses when recent scan likelihood drops below its baseline.
+    recovery_alpha_slow: 0.001
+    recovery_alpha_fast: 0.1
+
+recovery_manager:
+  ros__parameters:
+    # Initial goal acceptance uses uncertainty, with no fixed waiting period.
+    max_position_stddev: 0.25  # meters, independently for x and y
+    max_yaw_stddev: 0.25       # radians

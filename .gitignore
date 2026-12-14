@@ -1,0 +1,18 @@
+/.vscode
+/build
+/planning/maps/explored_map.yaml
+/planning/maps/explored_map.pgm
+# ROS 2 generated files
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Editor settings
+.vscode/
